@@ -173,3 +173,30 @@ python3 examples/call_api.py "adult woman, anime style, cafe, soft daylight"
   `/status/{request_id}`를 15초 간격으로 조회하세요.
 - 그림체가 아쉬움: 512×512, 4단계 제한 때문입니다.
   유료 GPU VM에서는 해상도와 단계를 풀 수 있습니다.
+
+### 실행 파일을 믿기 불안하면: 소스에서 직접 빌드하기
+
+남이 만든 실행 묶음이 불안하면, 원본 소스를 받아 직접 빌드하면 됩니다.
+저도 처음에는 소스를 받아 빌드해서 확인했습니다.
+
+1. anima-cpu와 stable-diffusion.cpp 원본 소스를 받습니다.
+2. 패치를 적용합니다. (anima-cpu 레포의 patches 폴더 참고)
+3. CMake로 빌드합니다.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+4. 빌드된 `sd-cli`로 버전을 확인합니다.
+
+```bash
+./build/bin/sd-cli --version
+# stable-diffusion.cpp version anima-snapref-1+, commit c449be7
+```
+
+5. 512×512, 4단계, 1장으로 시험 생성해 속도를 잽니다.
+   CPU만 있는 환경에서는 한 장에 몇 분이 걸릴 수 있습니다.
+   너무 느리면 Manus 샌드박스나 GPU VM 쪽이 낫습니다.
+
+빌드할 때는 원본 라이선스를 확인하고, 모델 파일은 재배포하지 마세요.

@@ -108,3 +108,68 @@ Authorization: Bearer {TOKEN}
 
 이 가이드와 예제 코드는 MIT 라이선스입니다.
 anima 및 stable-diffusion.cpp 원본의 라이선스는 각 원본을 따릅니다.
+
+## 자세한 사용법
+
+### 준비물
+
+1. Manus 계정 (무료) 또는 Linux VM
+2. anima 실행 묶음 (sd-cli와 공유 라이브러리)
+3. 모델 파일 5개
+   - anima-q4.gguf (1,384,407,168 bytes)
+   - qwen3-q4.gguf (383,270,080 bytes)
+   - vae.safetensors (253,806,246 bytes)
+   - taew.safetensors (22,642,902 bytes)
+   - snapref_v3.safetensors (763,737,160 bytes)
+   모델은 원본 배포처에서 받고, 크기와 SHA256이 맞는지 검증하세요.
+   이 레포에는 모델 파일을 포함하지 않습니다.
+
+### Manus 에이전트에게 시킬 명령문 예시
+
+```text
+목적은 Muse가 API로 호출해서 이미지를 생성할 수 있게 하는 거야.
+
+1. anima 실행 묶음과 모델 5개를 샌드박스에 준비하고,
+   크기와 SHA256이 맞는지 검증해줘.
+2. sd-cli --version으로 실행 파일이 동작하는지 확인해줘.
+3. 512x512, 4단계, SFW 1장으로 시험 생성하고
+   소요 시간과 최대 메모리를 보고해줘.
+4. API 서버를 띄우고 외부 https 주소를 열어줘.
+   토큰 인증을 걸고, 주소와 토큰은 나한테만 알려줘.
+5. API 사용법(엔드포인트, 요청 JSON, 응답 형식)을 정리해줘.
+
+주의: 모델 파일은 이미 검증됐으면 다시 받지 마.
+```
+
+### 서버 직접 실행하기
+
+이 레포의 `server/server.py`는 표준 라이브러리만 쓰는 API 서버입니다.
+
+```bash
+export ANIMA_TOKEN="본인만 아는 토큰"
+export ANIMA_SD_CLI="/path/to/run-sd-cli"
+export ANIMA_MODEL_DIR="/path/to/models"
+python3 server/server.py
+```
+
+서버가 뜨면 임시 주소(터널 등)를 열어 외부에서 접속하게 합니다.
+주소가 죽으면 서버를 다시 깨워 새 주소를 받으세요.
+
+### 클라이언트 예제 실행하기
+
+```bash
+export ANIMA_BASE_URL="https://임시-주소"
+export ANIMA_TOKEN="서버 토큰"
+python3 examples/call_api.py "adult woman, anime style, cafe, soft daylight"
+```
+
+완료되면 `output.png`가 저장됩니다. 한 장에 약 6분 반 걸립니다.
+
+### 자주 막히는 곳
+
+- 401 Unauthorized: 토큰이 틀렸거나 헤더가 빠진 경우입니다.
+- 502 / 주소가 안 열림: 샌드박스가 잠든 경우입니다. 다시 깨우세요.
+- 생성 요청이 오래 걸림: 비동기 방식이라 정상입니다.
+  `/status/{request_id}`를 15초 간격으로 조회하세요.
+- 그림체가 아쉬움: 512×512, 4단계 제한 때문입니다.
+  유료 GPU VM에서는 해상도와 단계를 풀 수 있습니다.

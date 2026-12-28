@@ -200,3 +200,29 @@ cmake --build build -j
    너무 느리면 Manus 샌드박스나 GPU VM 쪽이 낫습니다.
 
 빌드할 때는 원본 라이선스를 확인하고, 모델 파일은 재배포하지 마세요.
+
+### 원본 링크
+
+미리 빌드된 실행 파일을 사용하는 것이 불안하다면,
+stable-diffusion.cpp 원본 저장소에서 소스를 받아 직접 빌드하세요.
+이 가이드에서 확인한 버전은 c449be7입니다.
+모델 파일도 원본 배포처에서 직접 받으세요.
+
+- anima-cpu: https://github.com/sepiablue-ai/anima-cpu
+- stable-diffusion.cpp (anima-snapref 브랜치):
+  https://github.com/sepiablue-ai/stable-diffusion.cpp/tree/anima-snapref
+- stable-diffusion.cpp 원본 커밋 c449be7:
+  https://github.com/leejet/stable-diffusion.cpp/commit/c449be7456c99cf9799ea38de7a3931758d34505
+- SnapRef: https://github.com/ArcAnima/SnapRef
+
+모델 원본 배포처 (Hugging Face):
+
+- anima-q4.gguf: vanes430/Anima-Turbo-V1.1-GGUF
+- qwen3-q4.gguf: mradermacher/Qwen3-0.6B-Base-GGUF
+- vae.safetensors: Comfy-Org/Qwen-Image
+- taew.safetensors: madebyollin/taehv (GitHub)
+- snapref_v3.safetensors: 0ppxnhximxr/snapref-v3
+
+주의: Anima 모델은 CircleStone Labs Non-Commercial License로
+비상업적 사용만 허용됩니다. 생성 이미지 자체의 상업적 사용 가능 여부는
+공식 모델 카드와 라이선스를 확인하세요.
